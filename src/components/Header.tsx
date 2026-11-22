@@ -72,7 +72,7 @@ export function Header({ overlay }: { overlay?: boolean }) {
         <div className="hidden h-[80px] items-start justify-between lg:flex">
           <ul className="flex gap-9 pt-[30px]">
             {tabs.map((t, i) => (
-              <li key={t}><Link to="/category" className={`text-sm uppercase tracking-[1px] hover:opacity-70 ${i ? (overlay ? 'text-[#A6A6A6]' : 'text-[var(--mm-grey-dark)]') : ''}`}>{t}</Link></li>
+              <li key={t}><Link to="/category" className={`inline-block px-4 py-2 text-sm uppercase tracking-[1px] hover:opacity-70 ${i ? (overlay ? 'text-[#C9C9C9]' : 'text-[var(--mm-grey-dark)]') : overlay ? 'bg-white/20' : 'bg-[var(--mm-brown)] text-white'}`}>{t}</Link></li>
             ))}
           </ul>
           <div className="flex items-center pt-[20px]">{searchBtn}{icons}</div>
@@ -81,8 +81,8 @@ export function Header({ overlay }: { overlay?: boolean }) {
           <ul className="mt-[41px] flex justify-center gap-[clamp(20px,2.6vw,40px)]">
             {nav.map((n) => (
               <li key={n} className="group relative">
-                <Link to={routes[n]} className="text-sm uppercase tracking-[1px]">{n}<span className="mt-1 block h-px w-0 bg-current transition-all duration-500 group-hover:w-full" /></Link>
-                {n === 'Virtual Try On' && <span className="absolute -left-11 -top-4 text-[10px] tracking-[1px]">NEW</span>}
+                <Link to={routes[n]} className={`text-sm uppercase tracking-[1px] ${n === 'Virtual Try On' ? 'text-[#E3B866]' : ''}`}>{n}<span className="mt-1 block h-px w-0 bg-current transition-all duration-500 group-hover:w-full" /></Link>
+                {n === 'Virtual Try On' && <span className="absolute -left-11 top-[-1px] bg-[#E3B866]/40 px-1.5 text-[10px] tracking-[1px] text-[#E3B866]">NEW</span>}
               </li>
             ))}
           </ul>

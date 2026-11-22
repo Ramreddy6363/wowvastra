@@ -65,3 +65,15 @@
   .zoom img, .zoom video { transition: none; }
 }
 @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Swiper look matched to the reference: 10px hollow bullets, 0.5s transition */
+.swiper-pagination-bullet { width: 10px !important; height: 10px !important; margin: 0 8px !important; opacity: 1 !important; transition: all .5s ease; border-radius: 50px; background: transparent !important; border: 1px solid currentColor; }
+.swiper-pagination-bullet-active { background: currentColor !important; }
+.swiper { overflow: hidden; }
+.swiper.stories .swiper-slide { transform: scale(.9); transition: transform .3s ease-in-out; }
+.swiper.stories .swiper-slide.swiper-slide-active { transform: scale(1); }
+.hero-bullets.swiper-pagination-horizontal, .house-bullets.swiper-pagination-horizontal { left: auto !important; width: auto !important; }
+.hero-bullets.swiper-pagination-horizontal { bottom: 40px !important; right: 90px !important; }
+.house-bullets.swiper-pagination-horizontal { bottom: 40px !important; right: var(--mm-margin) !important; top: auto !important; }
+.process-bullets.swiper-pagination-horizontal { bottom: 20px !important; }
+@media (max-width: 1023px) { .hero-bullets.swiper-pagination-horizontal { bottom: 24px !important; right: var(--mm-margin) !important; } }
