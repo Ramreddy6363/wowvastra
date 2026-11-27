@@ -22,9 +22,9 @@ export function Slider(props: SliderProps) {
   return (
     <div ref={ref} className={props.className}>
       {ready ? (
-        <SliderImpl {...props} className="" />
+        <SliderImpl {...props} className="h-full" />
       ) : (
-        <div className="overflow-hidden"><div className={`flex ${props.swiperClassName ?? ""}`} aria-hidden>{props.items.map((it, i) => <div key={i} className={`shrink-0 ${props.slideClassName ?? ""}`}>{typeof it === "function" ? it(false) : it}</div>)}</div></div>
+        <div className="h-full overflow-hidden"><div className={`flex h-full ${props.swiperClassName ?? ""}`} aria-hidden>{props.items.map((it, i) => <div key={i} className={`shrink-0 ${props.slideClassName ?? ""}`}>{typeof it === "function" ? it(false) : it}</div>)}</div></div>
       )}
     </div>
   );
