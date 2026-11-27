@@ -153,3 +153,9 @@
 .slider-dot { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; }
 .slider-dot::before { content: ""; width: 10px; height: 10px; border-radius: 9999px; border: 1px solid currentColor; transition: background-color var(--motion-duration-normal) ease; }
 .slider-dot[aria-current="true"]::before { background: currentColor; }
+
+/* In WV: the centred card grows 10% as it becomes active. Only `scale` animates (compositor, no layout). */
+.inwv-img { aspect-ratio: 366 / 468; }
+.inwv-card { transition: scale var(--motion-duration-normal) var(--motion-ease-inout); }
+.swiper-slide-active .inwv-card { scale: 1.1; }
+@media (prefers-reduced-motion: reduce) { .swiper-slide-active .inwv-card { scale: 1; } }

@@ -63,8 +63,8 @@ export function InWV() {
       </Reveal>
       <Slider label="In WV muses" preset={inWvPreset} arrows arrowsClassName={overlayArrows} pauseClassName="absolute bottom-0 right-sp-10 z-10" className="relative mt-[60px]" swiperClassName="[&_.swiper-wrapper]:items-center lg:h-[588px]"
         items={muses.map((m) => (
-          <Link key={m.name} href="/collections/lehengas" className="group flex flex-col items-center gap-[14px]">
-            <span className="relative block w-full overflow-hidden rounded-[20px]" style={{ aspectRatio: `366 / ${m.h}` }}><Image src={m.image} alt="" fill sizes="(min-width:1024px) 366px, 300px" className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:transform-none" /></span>
+          <Link key={m.name} href="/collections/lehengas" className="inwv-card group flex flex-col items-center gap-[14px]">
+            <span className="inwv-img relative block w-full overflow-hidden rounded-[20px]"><Image src={m.image} alt="" fill sizes="(min-width:1024px) 366px, 300px" className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:transform-none" /></span>
             <span className="text-lg uppercase tracking-[1px] text-brand group-hover:underline">{m.name}</span>
           </Link>
         ))} />

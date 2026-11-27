@@ -25,9 +25,10 @@ export type SliderProps = {
   activeIndex?: number;
   onIndexChange?: (index: number) => void;
   swiperClassName?: string;
+  onReady?: () => void;
 };
 
-export default function SliderImpl({ label, preset, items, arrows, dots, pauseControl = true, slideClassName = "", className = "", arrowsClassName = "mt-sp-16 flex justify-center gap-sp-10", dotsClassName = "mt-sp-16 flex justify-center", pauseClassName = "mt-sp-16 flex justify-center", activeIndex, onIndexChange, swiperClassName = ""}: SliderProps) {
+export default function SliderImpl({ label, preset, items, arrows, dots, pauseControl = true, slideClassName = "", className = "", arrowsClassName = "mt-sp-16 flex justify-center gap-sp-10", dotsClassName = "mt-sp-16 flex justify-center", pauseClassName = "mt-sp-16 flex justify-center", activeIndex, onIndexChange, swiperClassName = "", onReady }: SliderProps) {
   const reduced = usePrefersReducedMotion();
   const sw = useRef<SwiperType | null>(null);
   const [real, setReal] = useState(0);
@@ -35,6 +36,8 @@ export default function SliderImpl({ label, preset, items, arrows, dots, pauseCo
   const [manualPause, setManualPause] = useState(false);
   const autoplay = !!preset.delay && !reduced;
   const manual = useRef(false);
+  const root = useRef<HTMLDivElement>(null);
+  const [onScreen, setOnScreen] = useState(true);
   useEffect(() => { manual.current = manualPause; }, [manualPause]);
 
   useEffect(() => {
@@ -44,15 +47,23 @@ export default function SliderImpl({ label, preset, items, arrows, dots, pauseCo
   }, [activeIndex, preset.loop]);
 
   useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { threshold: 0.05 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
     const s = sw.current;
     if (!s?.autoplay) return;
-    if (!autoplay || manualPause) s.autoplay.stop(); else s.autoplay.start();
-  }, [autoplay, manualPause]);
+    if (!autoplay || manualPause || !onScreen) s.autoplay.stop(); else s.autoplay.start();
+  }, [autoplay, manualPause, onScreen]);
 
   const bps = preset.breakpoints ?? {};
 
   return (
-    <div role="region" aria-roledescription="carousel" aria-label={label} className={className}
+    <div ref={root} role="region" aria-roledescription="carousel" aria-label={label} className={className}
       onFocusCapture={() => { if (!manual.current) sw.current?.autoplay?.pause(); }}
       onBlurCapture={() => { if (!manual.current && autoplay) sw.current?.autoplay?.resume(); }}>
       <Swiper
@@ -69,7 +80,7 @@ export default function SliderImpl({ label, preset, items, arrows, dots, pauseCo
         keyboard={{ enabled: true, onlyInViewport: true }}
         a11y={{ slideLabelMessage: "Slide {{index}} of {{slidesLength}}", containerMessage: undefined, enabled: true }}
         watchSlidesProgress
-        onSwiper={(s) => { sw.current = s; }}
+        onSwiper={(s) => { sw.current = s; onReady?.(); }}
         onSlideChange={(s) => { setReal(s.realIndex); setEdges({ begin: s.isBeginning, end: s.isEnd }); onIndexChange?.(s.realIndex); }}
       >
         {items.map((it, i) => (
