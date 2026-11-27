@@ -1,26 +1,155 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "./tokens.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-josefin), sans-serif;
+  --font-script: var(--font-script), cursive;
+
+  --color-surface: var(--surface-base);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-overlay: var(--surface-overlay);
+  --color-ink: var(--text-primary);
+  --color-ink-2: var(--text-secondary);
+  --color-brand: var(--text-brand);
+  --color-on-dark: var(--text-inverse);
+  --color-disabled: var(--text-disabled);
+  --color-accent: var(--text-accent);
+  --color-gold: var(--accent-gold);
+  --color-wine: var(--accent-wine);
+  --color-line: var(--border-subtle);
+  --color-line-2: var(--border-default);
+  --color-line-strong: var(--border-strong);
+  --color-focus: var(--focus-ring);
+  --color-hover: var(--state-hover);
+  --color-pressed: var(--state-pressed);
+  --color-off: var(--state-disabled);
+  --color-ok: var(--success);
+  --color-warn: var(--warning);
+  --color-danger: var(--error);
+  --color-danger-bg: var(--error-bg);
+  --color-info: var(--info);
+  --color-chip: var(--chip-active);
+  --color-gold-label: var(--gold-label);
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+  --text-3xl: 40px;
+  --text-display: var(--fs-display);
+  --text-h1: var(--fs-h1);
+  --text-h2: var(--fs-h2);
+
+  --tracking-body: var(--ls-body);
+  --tracking-label: var(--ls-label);
+  --tracking-button: var(--ls-button);
+  --tracking-heading: var(--ls-heading);
+  --leading-tight: var(--lh-tight);
+  --leading-body: var(--lh-body);
+
+  --spacing-sp-1: 1px;
+  --spacing-sp-2: 2px;
+  --spacing-sp-5: 5px;
+  --spacing-sp-10: 10px;
+  --spacing-sp-16: 16px;
+  --spacing-sp-18: 18px;
+  --spacing-sp-20: 20px;
+  --spacing-sp-25: 25px;
+  --spacing-sp-24: 24px;
+  --spacing-sp-26: 26px;
+  --spacing-sp-36: 36px;
+  --spacing-sp-8: 8px;
+  --spacing-sp-32: 32px;
+  --spacing-sp-48: 48px;
+  --spacing-sp-64: 64px;
+  --spacing-sp-96: 96px;
+  --spacing-margin: var(--page-margin);
+  --spacing-section: var(--section-pad);
+  --spacing-gap: var(--gap);
+  --spacing-gutter: var(--gutter);
+  --spacing-control: var(--control-h);
+  --spacing-touch: var(--touch);
+  --spacing-header: var(--header-h);
+  --spacing-hero: var(--hero-h);
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 50px;
+
+  --default-transition-duration: var(--motion-duration-fast);
+  --default-transition-timing-function: var(--motion-ease-inout);
+  --ease-soft: var(--motion-ease-soft);
+  --animate-fade-in-up: fadeInUp var(--motion-duration-cinematic) ease both;
+  --animate-menu-open: menu-open var(--motion-duration-fast) ease both;
+  --animate-slide-up: slide-up 400ms ease both;
+  --animate-marquee: marquee 10s linear infinite;
+  --animate-spin-slow: spinner-rotate 1.4s linear infinite;
+  --animate-skeleton: skeleton-pulse 1200ms ease infinite;
+  --animate-reveal: reveal var(--motion-duration-normal) var(--motion-ease-soft) both;
+  --animate-heart: heart-pulse var(--motion-duration-fast) ease;
+  --animate-drawer-in: drawer-in var(--motion-duration-normal) ease both;
+  --animate-drawer-out: drawer-out var(--motion-duration-normal) ease both;
+  --animate-fade-in: fade-in var(--motion-duration-normal) ease both;
+  --animate-fade-out: fade-out var(--motion-duration-normal) ease both;
+  --animate-panel-drop: panel-drop var(--motion-duration-fast) ease both;
+
+  --breakpoint-md: 834px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--surface-base);
+    color: var(--text-primary);
+    font-family: var(--font-josefin), sans-serif;
+    font-size: 14px;
+    line-height: var(--lh-body);
+    letter-spacing: var(--ls-body);
   }
+  :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  a, button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+@keyframes fadeInUp { 0% { opacity: 0; transform: translate3d(0, 100%, 0); } 100% { opacity: 1; transform: none; } }
+@keyframes menu-open { 0% { opacity: 0; transform: translateY(-1.5rem); } 100% { opacity: 1; transform: none; } }
+@keyframes slide-up { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: none; } }
+@keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+@keyframes spinner-rotate { 100% { transform: rotate(360deg); } }
+@keyframes spinner-dash { 0% { stroke-dasharray: 1, 200; stroke-dashoffset: 0; } 50% { stroke-dasharray: 89, 200; stroke-dashoffset: -35px; } 100% { stroke-dasharray: 89, 200; stroke-dashoffset: -124px; } }
+@keyframes skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes reveal { 0% { opacity: 0; transform: translateY(var(--motion-distance-reveal)); } 100% { opacity: 1; transform: none; } }
+@keyframes heart-pulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes drawer-out { from { transform: none; } to { transform: translateX(-100%); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes panel-drop { 0% { opacity: 0; transform: translateY(-12px); } 100% { opacity: 1; transform: none; } }
+
+/* Hero entrance: the active slide re-triggers it on every slide change. */
+.hero-swiper .swiper-slide .hero-line { opacity: 0; }
+.hero-swiper .swiper-slide-active .hero-line { animation: fadeInUp var(--motion-duration-cinematic) ease both; }
+.hero-swiper .swiper-slide-active .hero-line-2 { animation-delay: 150ms; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-swiper .swiper-slide-active .hero-line { animation: fade-in var(--motion-duration-fast) ease both !important; }
 }
+
+/* Route transitions (flagged in lib/motion-config.ts) */
+::view-transition-old(root) { animation: fade-out var(--motion-duration-fast) ease both; }
+::view-transition-new(root) { animation: fade-in var(--motion-duration-fast) ease both; }
+
+/* Swiper pagination bullets are real buttons (see Slider) */
+.slider-dot { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; }
+.slider-dot::before { content: ""; width: 10px; height: 10px; border-radius: 9999px; border: 1px solid currentColor; transition: background-color var(--motion-duration-normal) ease; }
+.slider-dot[aria-current="true"]::before { background: currentColor; }
