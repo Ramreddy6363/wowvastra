@@ -40,7 +40,7 @@ export function Luminous() {
         <div className="relative"><Button variant="light" href="/pages/contact" className="h-[49px] px-[30px]">Enquire</Button></div>
       </div>
       <div className="flex flex-col items-center px-margin py-sp-48 lg:justify-start lg:py-0 lg:pt-[173px]">
-        <Slider label="Luminous films" preset={luminousPreset} arrows arrowsClassName="mt-[70px] flex justify-center gap-sp-10 lg:gap-[24px]" pauseClassName="mt-sp-10 flex justify-center" className="w-[240px] md:w-[300px] lg:w-[365px]"
+        <Slider label="Luminous films" preset={luminousPreset} fallbackSlideClassName="basis-full" arrows arrowsClassName="mt-[70px] flex justify-center gap-sp-10 lg:gap-[24px]" pauseClassName="mt-sp-10 flex justify-center" className="w-[240px] md:w-[300px] lg:w-[365px]"
           items={luminousVideos.map((v) => (active: boolean) => <div className="relative size-[240px] md:size-[300px] lg:size-[365px]"><VideoBlock active={active} src={v.src} poster={v.poster} label={v.label} className="size-full" controlsClass="bottom-sp-5 right-sp-5" /></div>)} />
       </div>
     </section>
@@ -51,7 +51,7 @@ export function VowsSlider() {
   return (
     <section aria-labelledby="vows-h" className="bg-surface py-sp-32 lg:pb-[100px] lg:pl-[100px] lg:pr-0 lg:pt-[100px]">
       <h2 id="vows-h" className="sr-only">WV Vows</h2>
-      <Slider label="WV Vows films" preset={vowsPreset} pauseControl pauseClassName="mt-sp-16 flex justify-center" className="overflow-hidden" slideClassName="xl:!w-[640px]"
+      <Slider label="WV Vows films" preset={vowsPreset} fallbackSlideClassName="basis-[83%] md:basis-[77%] xl:basis-[640px] xl:mr-[60px]" pauseControl pauseClassName="mt-sp-16 flex justify-center" className="overflow-hidden" slideClassName="xl:!w-[640px]"
         items={vows.map((v) => (active: boolean) => (
           <div className="relative mx-sp-5 aspect-[640/440] xl:mx-0">
             <VideoBlock progress active={active} src={v.src} poster={v.poster} label="WV Vows film" rounded="rounded-xl" className="size-full" controlsClass="bottom-[88px] right-sp-10 lg:right-[44px]" />
@@ -90,7 +90,7 @@ export function CoutureProcess() {
         </div>
       </div>
       <div className="relative min-h-[360px] lg:min-h-0">
-        <Slider label="Couture process films" preset={processPreset} dots pauseControl activeIndex={open} onIndexChange={setOpen} className="absolute inset-0" swiperClassName="size-full" slideClassName="!h-full"
+        <Slider label="Couture process films" preset={processPreset} fallbackSlideClassName="basis-full" dots pauseControl activeIndex={open} onIndexChange={setOpen} className="absolute inset-0" swiperClassName="size-full" slideClassName="!h-full"
           dotsClassName="absolute inset-x-0 bottom-sp-10 z-10 flex justify-center text-on-dark" pauseClassName="absolute right-sp-10 top-sp-10 z-10 text-on-dark"
           items={processSteps.map((st) => (active: boolean) => <div className="relative size-full min-h-[360px] lg:min-h-0"><VideoBlock progress active={active} src={st.video} poster={st.poster} label={`${st.title} film`} className="absolute inset-0" controlsClass="bottom-[10px] right-[40px]" /></div>)} />
         <div className="absolute bottom-sp-32 left-0 z-10 lg:bottom-[40px]"><Button variant="glass" href="/pages/contact" className="h-[49px] px-[30px]">Book an appointment</Button></div>

@@ -13,9 +13,9 @@ export function CouturePage() {
       <PageTitle>Couture process</PageTitle>
       <ol>
         {processSteps.map((s, k) => (
-          <li key={s.title} className={`grid items-center bg-surface lg:h-[572px] lg:grid-cols-[850px_1fr] lg:px-sp-16 ${k % 2 ? "lg:[&>div:first-child]:order-2 lg:grid-cols-[1fr_850px]" : ""}`}>
+          <li key={s.title} className={`grid items-center bg-surface lg:min-h-[480px] lg:grid-cols-2 lg:px-sp-16 xl:h-[572px] xl:grid-cols-[850px_1fr] ${k % 2 ? "lg:[&>div:first-child]:order-2 xl:grid-cols-[1fr_850px]" : ""}`}>
             <div className="relative aspect-[850/500] w-full"><Image src={`/images/${["generated-1.png", "hr-ivory.jpg", "generated-3.png", "lehenga-bridal.jpg"][k]}`} alt="" fill sizes="(min-width:1024px) 850px, 100vw" className="object-cover" /></div>
-            <div className="flex flex-col gap-sp-16 px-margin py-sp-48 lg:max-w-[558px] lg:px-[90px] lg:py-0">
+            <div className="flex flex-col gap-sp-16 px-margin py-sp-48 lg:max-w-[558px] lg:px-sp-32 lg:py-0 xl:px-[90px]">
               <span className="text-xl text-accent" aria-hidden>{String(k + 1).padStart(2, "0")}</span>
               <h2 className="text-h2 font-normal uppercase tracking-heading text-brand">{s.title}</h2>
               <p className="max-w-[460px] text-lg leading-body text-ink-2">{s.body}</p>

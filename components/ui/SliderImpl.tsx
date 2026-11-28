@@ -26,6 +26,8 @@ export type SliderProps = {
   onIndexChange?: (index: number) => void;
   swiperClassName?: string;
   onReady?: () => void;
+  /** Width classes for the pre-hydration static row so tiles never collapse before Swiper takes over. */
+  fallbackSlideClassName?: string;
 };
 
 export default function SliderImpl({ label, preset, items, arrows, dots, pauseControl = true, slideClassName = "", className = "", arrowsClassName = "mt-sp-16 flex justify-center gap-sp-10", dotsClassName = "mt-sp-16 flex justify-center", pauseClassName = "mt-sp-16 flex justify-center", activeIndex, onIndexChange, swiperClassName = "", onReady }: SliderProps) {

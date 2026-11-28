@@ -25,7 +25,7 @@ export function Slider(props: SliderProps) {
     <div ref={ref} className={props.className}>
       <div className="grid h-full grid-cols-[minmax(0,1fr)]">
         <div aria-hidden={inited} className={`col-start-1 row-start-1 h-full min-w-0 overflow-hidden transition-opacity duration-300 ${inited ? "pointer-events-none opacity-0" : "opacity-100"}`}>
-          <div className={`flex h-full ${props.swiperClassName ?? ""}`}>{props.items.map((it, i) => <div key={i} className={`shrink-0 ${props.slideClassName ?? ""}`}>{typeof it === "function" ? it(false) : it}</div>)}</div>
+          <div className={`flex h-full ${props.swiperClassName ?? ""}`}>{props.items.map((it, i) => <div key={i} className={`shrink-0 grow-0 ${props.fallbackSlideClassName ?? props.slideClassName ?? ""}`}>{typeof it === "function" ? it(false) : it}</div>)}</div>
         </div>
         {ready && (
           <div className={`col-start-1 row-start-1 h-full min-w-0 transition-opacity duration-300 ${inited ? "opacity-100" : "opacity-0"}`}>
