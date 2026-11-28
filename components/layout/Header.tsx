@@ -101,7 +101,7 @@ export function Header() {
       {tabs.map((t) => (
         <li key={t} className="min-w-0 flex-1 lg:flex-none">
           <button type="button" aria-pressed={tab === t} onClick={() => setTab(t)}
-            className={`relative h-[30px] w-full truncate px-sp-5 text-sm uppercase tracking-button transition-colors after:absolute after:-inset-y-sp-8 after:inset-x-0 md:min-h-touch md:px-sp-18 lg:h-[29px] lg:min-h-0 lg:w-auto lg:px-sp-16 lg:leading-[13px] lg:tracking-button ${tab === t ? `bg-chip text-ink ${onHero ? "lg:bg-white/20 lg:text-on-dark" : ""}` : `text-ink-2 hover:text-ink ${onHero ? "lg:text-on-dark/80" : ""}`}`}>{t}</button>
+            className={`relative h-[30px] w-full whitespace-nowrap px-sp-2 text-[12px] uppercase tracking-[1px] md:tracking-button transition-colors after:absolute after:-inset-y-sp-8 after:inset-x-0 md:min-h-touch md:px-sp-18 md:text-sm lg:h-[29px] lg:min-h-0 lg:w-auto lg:px-sp-16 lg:leading-[13px] lg:tracking-button ${tab === t ? `bg-chip text-ink ${onHero ? "lg:bg-white/20 lg:text-on-dark" : ""}` : `text-ink-2 hover:text-ink ${onHero ? "lg:text-on-dark/80" : ""}`}`}>{t}</button>
         </li>
       ))}
     </ul>
@@ -111,7 +111,7 @@ export function Header() {
     <header data-collapsed={collapsed} className={`sticky top-0 z-40 border-b border-line bg-surface transition-transform duration-300 ease-in-out [--collapse:30px] lg:[--collapse:100px] data-[collapsed=true]:-translate-y-[var(--collapse)] ${bar} ${txt}`} onMouseLeave={() => { cancelMega(); setMega(null); }}>
       <div className={`hidden grid-cols-3 pt-sp-20 lg:grid ${overlay ? "h-[114px] px-sp-16" : "h-[100px] px-sp-24"}`}>
         {tabList(overlay ? "flex h-[31px]" : "mt-sp-26 flex h-[29px]")}
-        <Link href="/" aria-label="Wow Vastra home" className={`justify-self-center ${overlay ? "-mt-[14px]" : ""}`}><Image src="/images/logo.png" alt="Wow Vastra" width={100} height={100} priority className={`object-contain ${overlay ? "size-[100px]" : "size-20"}`} /></Link>
+        <Link href="/" aria-label="Wow Vastra home" className={`justify-self-center ${overlay ? "-mt-[14px]" : ""}`}><Image src="/images/logo.png" alt="Wow Vastra" width={100} height={100} priority className={`object-contain ${overlay ? "size-[110px]" : "size-[100px]"}`} /></Link>
         <div className={`flex h-[22px] items-center justify-end gap-sp-2 ${overlay ? "mt-[6px]" : "mt-[29px]"}`}>{icons}</div>
       </div>
       <nav aria-label="Main" className={`hidden lg:block ${overlay ? "pb-[33px]" : "pb-[16px] pt-[10px]"}`}>
@@ -144,9 +144,9 @@ export function Header() {
 
       <div className="lg:hidden">
         {tabList("flex border-b border-line px-[15px] md:px-0")}
-        <div className="flex h-[86px] items-center justify-between px-margin md:h-[88px]">
+        <div className="flex h-[96px] items-center justify-between px-margin md:h-[104px]">
           <button ref={menuBtn} type="button" aria-label="Open menu" aria-expanded={drawer} onClick={() => setDrawer(true)} className={iconCls}><Menu aria-hidden className="size-6" strokeWidth={1.5} /></button>
-          <Link href="/" aria-label="Wow Vastra home" className="absolute left-1/2 -translate-x-1/2"><Image src="/images/logo.png" alt="Wow Vastra" width={56} height={56} priority className="size-14 object-contain" /></Link>
+          <Link href="/" aria-label="Wow Vastra home" className="absolute left-1/2 -translate-x-1/2"><Image src="/images/logo.png" alt="Wow Vastra" width={96} height={96} priority className="size-[84px] origin-center scale-[1.3] object-contain md:size-[96px]" /></Link>
           <div className="flex items-center">{icons}</div>
         </div>
       </div>
@@ -170,7 +170,7 @@ export function Header() {
           <div ref={drawerRef} role="dialog" aria-modal="true" aria-label="Menu" className={`relative flex h-full w-[min(86vw,420px)] flex-col overflow-y-auto bg-surface text-ink ${drawerClosing ? "animate-drawer-out" : "animate-drawer-in"}`}>
             <div className="flex h-[72px] items-center justify-between px-margin">
               <IconButton label="Close menu" onClick={() => { setDrawer(false); menuBtn.current?.focus(); }}><X aria-hidden className="size-6" /></IconButton>
-              <Image src="/images/logo.png" alt="" width={56} height={56} className="size-14 object-contain" />
+              <Image src="/images/logo.png" alt="" width={96} height={96} className="size-[84px] scale-[1.3] object-contain" />
               <span className="size-touch" />
             </div>
             <ul className="px-margin">

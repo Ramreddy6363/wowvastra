@@ -41,7 +41,7 @@ export function JewelleryCategories() {
   const tile = (j: (typeof jewellery)[number], k: number) => (
     <Link key={`${j.label}-${k}`} href="/collections/jewellery" className="group flex flex-col gap-[12px]">
       <span className="relative block aspect-square overflow-hidden"><Image src={j.image} alt="" fill sizes="(min-width:1024px) 226px, 240px" className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:transform-none" /></span>
-      <span className="flex items-start justify-between gap-sp-10 px-sp-10">
+      <span className="flex flex-wrap items-start justify-between gap-x-sp-10 gap-y-sp-5 px-sp-5 lg:px-sp-10">
         <span className="text-xs uppercase leading-[14px] tracking-label text-brand">{j.label}</span>
         <span className="shrink-0 text-xs uppercase leading-[14px] underline underline-offset-4">Discover</span>
       </span>
@@ -61,7 +61,7 @@ export function InWV() {
         <h2 id="inwv-h" className="text-[30px] font-normal uppercase leading-[30px] tracking-[4px] text-ink/75">In WV</h2>
         <p className="max-w-[300px] text-md leading-[22px] tracking-[1px] text-ink-2">Where dreams are draped in couture and stars become muse.</p>
       </Reveal>
-      <Slider label="In WV muses" preset={inWvPreset} arrows arrowsClassName={overlayArrows} pauseClassName="absolute bottom-0 right-sp-10 z-10" className="relative mt-[60px]" swiperClassName="[&_.swiper-wrapper]:items-center lg:h-[588px]"
+      <Slider label="In WV muses" preset={inWvPreset} arrows arrowsClassName={overlayArrows} pauseClassName="absolute bottom-0 right-sp-10 z-10" className="relative mt-sp-20 lg:mt-[60px]" swiperClassName="[&_.swiper-wrapper]:items-center py-[40px]! lg:h-[588px] lg:py-0!"
         items={muses.map((m) => (
           <Link key={m.name} href="/collections/lehengas" className="inwv-card group flex flex-col items-center gap-[14px]">
             <span className="inwv-img relative block w-full overflow-hidden rounded-[20px]"><Image src={m.image} alt="" fill sizes="(min-width:1024px) 366px, 300px" className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:transform-none" /></span>

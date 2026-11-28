@@ -28,13 +28,13 @@ export function Luminous() {
   return (
     <section aria-labelledby="lum-h" className="grid bg-surface lg:h-[800px] lg:grid-cols-2">
       <div className="relative flex min-h-[420px] flex-col justify-between overflow-hidden bg-gradient-to-b from-[#f3e7e4] to-[#ead9d4] px-sp-32 pb-sp-32 pt-sp-32 md:min-h-[560px] lg:px-[50px] lg:pb-[40px] lg:pt-[70px]">
-        <div className="pointer-events-none absolute bottom-0 right-0 h-[300px] w-[343px] md:h-[440px] md:w-[504px]">
+        <div className="pointer-events-none absolute bottom-0 right-0 h-[300px] w-full md:h-[440px] md:w-[504px]">
           <Image src="/images/pearl-cape.webp" alt="" fill sizes="504px" className="object-cover opacity-90 [mask-image:linear-gradient(to_top,black_40%,transparent_95%)]" />
         </div>
         <div className="relative max-w-[620px] text-wine">
           <p className="text-[16px] uppercase tracking-[0.5px]">Paris Haute Couture</p>
           <h2 id="lum-h" className="font-script text-[72px] font-normal leading-[90px]">High Jewellery</h2>
-          <p className="text-xs uppercase tracking-button">Collection 2026</p>
+          <p className="mt-sp-10 text-xs uppercase tracking-button">Collection 2026</p>
           <p className="mt-sp-16 max-w-[460px] text-[15px] leading-[23px]">Celebrating the House&apos;s signature language with our High Jewellery collection. From sculptural brooches and statement ear cuffs to necklaces that embody craftsmanship, glamour and exquisite design.</p>
         </div>
         <div className="relative"><Button variant="light" href="/pages/contact" className="h-[49px] px-[30px]">Enquire</Button></div>
