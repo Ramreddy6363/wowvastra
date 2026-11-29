@@ -51,7 +51,7 @@ export default function HeroSwiper() {
       <button type="button" aria-label="Previous slide" onClick={() => sw.current?.slidePrev()} className="absolute left-sp-10 top-1/2 z-10 inline-flex size-touch -translate-y-1/2 items-center justify-center rounded-pill transition-colors hover:bg-white/20 max-md:hidden"><ChevronLeft aria-hidden /></button>
       <button type="button" aria-label="Next slide" onClick={() => sw.current?.slideNext()} className="absolute right-sp-10 top-1/2 z-10 inline-flex size-touch -translate-y-1/2 items-center justify-center rounded-pill transition-colors hover:bg-white/20 max-md:hidden"><ChevronRight aria-hidden /></button>
       <div className="absolute inset-x-0 bottom-sp-16 z-10 flex items-center justify-center gap-sp-5 lg:bottom-[30px] lg:justify-end lg:pr-[78px]">
-        {!reduced && <button type="button" aria-label={stopped ? "Play slideshow" : "Pause slideshow"} onClick={toggle} className="inline-flex size-touch items-center justify-center rounded-pill transition-colors hover:bg-white/20">{stopped ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}</button>}
+        {!reduced && <button type="button" aria-label={stopped ? "Play slideshow" : "Pause slideshow"} onClick={toggle} className="sr-only focus:not-sr-only focus:inline-flex focus:size-touch focus:items-center focus:justify-center focus:rounded-pill focus:bg-black/40">{stopped ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}</button>}
         <div className="flex">
           {heroSlides.map((s, k) => <button key={s.title} type="button" aria-label={`Go to slide ${k + 1}`} aria-current={k === i} onClick={() => sw.current?.slideToLoop(k)} className="slider-dot" />)}
         </div>
