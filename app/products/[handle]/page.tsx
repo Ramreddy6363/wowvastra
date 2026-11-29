@@ -29,7 +29,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
     <div className="px-margin py-sp-32">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: p.category, href: "/collections/lehengas" }, { label: p.name }]} />
-      <div className="mt-sp-20 grid gap-sp-32 lg:grid-cols-[1.4fr_1fr] lg:gap-sp-64">
+      <div className="mt-sp-20 grid grid-cols-[minmax(0,1fr)] gap-sp-32 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-sp-64">
         <div className="flex flex-col gap-gutter">
           {gallery.map((src, k) => (
             <div key={src + k} className="relative aspect-[695/1053] w-full overflow-hidden rounded-[12px] bg-surface-muted"><Image src={src} alt={`${p.name}, view ${k + 1}`} fill priority={k === 0} sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" /></div>

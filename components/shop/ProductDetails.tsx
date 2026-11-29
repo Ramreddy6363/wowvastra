@@ -26,8 +26,8 @@ export function ProductDetails({ product }: { product: Product }) {
     <div className="flex flex-col gap-sp-20">
       <p className="text-xs uppercase tracking-button text-ink-2">{product.category}</p>
       <div className="flex items-start justify-between gap-sp-16">
-        <h1 className="text-h1 font-normal uppercase leading-tight tracking-label text-brand">{product.name}</h1>
-        <div className="flex shrink-0">
+        <h1 className="min-w-0 break-words text-[22px] font-normal uppercase leading-tight tracking-label text-brand md:text-h1">{product.name}</h1>
+        <div className="flex shrink-0 -mr-sp-10">
           <button type="button" aria-label={wished ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={wished} onClick={() => toggle(product.id)} className="inline-flex size-touch items-center justify-center"><Heart aria-hidden className={`transition-[fill] duration-150 ${wished ? "fill-ink" : ""}`} strokeWidth={1.5} /></button>
           <button type="button" aria-label="Share" onClick={() => navigator.share?.({ title: product.name, url: location.href }).catch(() => {})} className="inline-flex size-touch items-center justify-center"><Share2 aria-hidden strokeWidth={1.5} /></button>
         </div>

@@ -48,7 +48,7 @@ Deviation: from 1200px the Vows slider keeps the design frame's 640px cards inst
 - Add to bag **(addition)**: spinner with `aria-busy`, check for 1200ms, then resets.
 - Sticky header **(addition)**: collapses the top row on scroll-down past 80px with a transform, reveals on scroll-up.
 - Image fade **(addition)**: product images fade 0 → 1 over 300ms once loaded.
-- Route transitions **(addition)**: React `<ViewTransition>` cross-fade 300ms; no-op where unsupported.
+- Route transitions **(addition, currently off)**: React `<ViewTransition>` cross-fade 300ms. Disabled via `motion.routeTransitions` because it also animates Suspense reveals and blanked the hero on first load.
 
 ## Video (`components/ui/VideoBlock.tsx`)
 Source loads 200px before the viewport; playback only while ≥ 50% visible, slide active and tab visible. Poster cross-fades to video in 300ms. Controls fade in on hover or focus. States: playing, hover, focus-visible, active, paused (reduced motion: large Play button + "Autoplay paused"), loading (skeleton + spinner), error ("Video unavailable" + Try again).

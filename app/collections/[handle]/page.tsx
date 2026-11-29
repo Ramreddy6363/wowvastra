@@ -18,7 +18,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
   if (!data) notFound();
   return (
     <>
-      <h1 className="px-sp-16 pb-[32px] pt-[48px] text-center text-[30px] font-normal uppercase leading-[30px] tracking-[5px] text-brand">{data.collection.title}</h1>
+      <h1 className="px-sp-16 pb-[32px] pt-[48px] text-center text-[22px] font-normal uppercase leading-[30px] tracking-[3px] md:text-[30px] md:tracking-[5px] text-brand">{data.collection.title}</h1>
       <ProductGrid products={data.products} />
     </>
   );

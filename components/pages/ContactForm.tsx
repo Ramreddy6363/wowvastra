@@ -27,11 +27,11 @@ export function ContactForm() {
         {isSubmitSuccessful && <p role="status" className="bg-surface-muted p-sp-16 text-md text-ok">Thank you. Our team will reach out shortly.</p>}
         <TextInput label="Full name" autoComplete="name" error={errors.name?.message} {...register("name")} />
         <TextInput label="Email ID" type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
-        <div className="grid grid-cols-[110px_1fr] gap-sp-10">
+        <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-sp-10">
           <div className="flex flex-col gap-sp-5"><label htmlFor="country" className="text-sm uppercase tracking-label text-brand">Code</label><select id="country" className={sel} {...register("country")}><option>+91</option><option>+44</option><option>+1</option><option>+971</option></select></div>
           <TextInput label="Mobile number" type="tel" inputMode="numeric" autoComplete="tel-national" error={errors.phone?.message} {...register("phone")} />
         </div>
-        <fieldset className="flex gap-sp-32"><legend className="mb-sp-10 text-sm uppercase tracking-label text-brand">I would like to</legend>
+        <fieldset className="flex flex-wrap gap-x-sp-32 gap-y-sp-10"><legend className="mb-sp-10 text-sm uppercase tracking-label text-brand">I would like to</legend>
           <label className="flex items-center gap-sp-10"><input type="radio" value="enquire" {...register("type")} />Enquire</label>
           <label className="flex items-center gap-sp-10"><input type="radio" value="appointment" {...register("type")} />Book an appointment</label></fieldset>
         <div className="flex flex-col gap-sp-5"><label htmlFor="service" className="text-sm uppercase tracking-label text-brand">Select service</label>
@@ -46,7 +46,7 @@ export function ContactForm() {
         <Button type="submit" block loading={isSubmitting}>Submit</Button>
       </form>
       <section aria-labelledby="write" className="px-sp-16 pb-[100px] pt-[40px]">
-        <h2 id="write" className="mb-[36px] text-center text-[28px] font-normal uppercase tracking-[5px] text-brand">Write to us</h2>
+        <h2 id="write" className="mb-[36px] text-center text-[22px] font-normal uppercase tracking-[3px] md:text-[28px] md:tracking-[5px] text-brand">Write to us</h2>
         <ul className="grid gap-sp-32 text-center md:grid-cols-3">{writeTo.map(([t, v]) => <li key={t}><h3 className="text-sm font-semibold uppercase tracking-label">{t}</h3><p className="mt-sp-5 text-md text-ink-2">{v}</p></li>)}</ul>
       </section>
     </>

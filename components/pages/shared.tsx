@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/ui/small";
 export function PageTitle({ children, sub, size = 28 }: { children: string; sub?: string; size?: 28 | 30 }) {
   return (
     <div className={`px-sp-16 text-center ${size === 30 ? "pb-[32px] pt-[56px]" : "pb-[36px] pt-[56px]"}`}>
-      <h1 className={`font-normal uppercase text-brand ${size === 30 ? "text-[30px] leading-[30px] tracking-[4px]" : "text-[28px] leading-[28px] tracking-[5px]"}`}>{children}</h1>
+      <h1 className={`font-normal uppercase text-brand ${size === 30 ? "text-[24px] leading-[28px] tracking-[3px] md:text-[30px] md:leading-[30px] md:tracking-[4px]" : "text-[22px] leading-[26px] tracking-[3px] md:text-[28px] md:leading-[28px] md:tracking-[5px]"}`}>{children}</h1>
       {sub && <p className="mx-auto mt-sp-10 text-[11px] text-ink-2">{sub}</p>}
     </div>
   );
@@ -28,8 +28,8 @@ export function HouseTabs({ current }: { current: string }) {
   const tabs = [["about-the-house", "About the House"], ["our-founder", "Our Founder"], ["our-philosophy", "Our Philosophy"], ["our-timeline", "Our Timeline"], ["recognition", "Recognition"]];
   return (
     <nav aria-label="About" className="border-b border-line">
-      <ul className="scrollbar-none mx-auto flex justify-start gap-sp-32 overflow-x-auto px-margin lg:justify-center lg:gap-[40px]">
-        {tabs.map(([s, l]) => <li key={s} className="shrink-0"><Link href={`/pages/${s}`} aria-current={current === s ? "page" : undefined} className={`flex min-h-touch items-center border-b text-[11px] font-semibold uppercase tracking-label ${current === s ? "border-line-strong text-ink" : "border-transparent text-ink-2 hover:text-ink"}`}>{l}</Link></li>)}
+      <ul className="mx-auto flex flex-wrap justify-center gap-x-sp-20 px-margin md:gap-x-sp-32 lg:gap-x-[40px]">
+        {tabs.map(([s, l]) => <li key={s}><Link href={`/pages/${s}`} aria-current={current === s ? "page" : undefined} className={`flex min-h-touch items-center border-b text-[11px] font-semibold uppercase tracking-label ${current === s ? "border-line-strong text-ink" : "border-transparent text-ink-2 hover:text-ink"}`}>{l}</Link></li>)}
       </ul>
     </nav>
   );

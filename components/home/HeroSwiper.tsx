@@ -16,6 +16,7 @@ export default function HeroSwiper() {
   const reduced = usePrefersReducedMotion();
   const sw = useRef<SwiperType | null>(null);
   const [i, setI] = useState(0);
+  const [moved, setMoved] = useState(false);
   const [paused, setPaused] = useState(false);
   const n = heroSlides.length;
   const autoplay = !reduced;
@@ -24,14 +25,14 @@ export default function HeroSwiper() {
   const toggle = () => { const s = sw.current; if (!s?.autoplay) return; if (paused) s.autoplay.start(); else s.autoplay.stop(); setPaused(!paused); };
 
   return (
-    <section aria-roledescription="carousel" aria-label="Featured collections" className="hero-swiper relative h-hero overflow-hidden bg-surface-inverse text-on-dark"
+    <section aria-roledescription="carousel" aria-label="Featured collections" data-moved={moved} className="hero-swiper relative h-hero overflow-hidden bg-surface-inverse text-on-dark"
       onFocusCapture={() => { if (!paused) sw.current?.autoplay?.pause(); }} onBlurCapture={() => { if (!paused && autoplay) sw.current?.autoplay?.resume(); }}>
       <Swiper
         className="size-full" modules={[Autoplay, A11y, Keyboard]} effect="slide" slidesPerView={heroPreset.slidesPerView} spaceBetween={heroPreset.spaceBetween} loop={heroPreset.loop}
         speed={reduced ? 0 : heroPreset.speed}
         autoplay={autoplay ? { delay: heroPreset.delay, disableOnInteraction: false, pauseOnMouseEnter: true } : false}
         keyboard={{ enabled: true, onlyInViewport: true }} a11y={{ slideLabelMessage: "Slide {{index}} of {{slidesLength}}" }}
-        onSwiper={(s) => { sw.current = s; }} onSlideChange={(s) => setI(s.realIndex)}
+        onSwiper={(s) => { sw.current = s; }} onSlideChange={(s) => { setI(s.realIndex); setMoved(true); }}
       >
         {heroSlides.map((s, k) => (
           <SwiperSlide key={s.title}>

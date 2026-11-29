@@ -6,7 +6,8 @@ export const MOTION_ADDITIONS = true;
 
 export const motion = {
   scrollReveal: MOTION_ADDITIONS,
-  routeTransitions: MOTION_ADDITIONS,
+  /** Off: React <ViewTransition> also animates Suspense reveals, which blanked the hero on first load. */
+  routeTransitions: false,
   stickyHeaderCollapse: MOTION_ADDITIONS,
   wishlistPulse: MOTION_ADDITIONS,
   addToBagSuccess: MOTION_ADDITIONS,

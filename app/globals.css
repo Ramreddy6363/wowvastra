@@ -107,6 +107,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  body { overflow-x: clip; }
   body {
     background: var(--surface-base);
     color: var(--text-primary);
@@ -139,10 +140,12 @@
 
 /* Hero entrance: the active slide re-triggers it on every slide change. */
 .hero-swiper .swiper-slide .hero-line { opacity: 0; }
-.hero-swiper .swiper-slide-active .hero-line { animation: fadeInUp 700ms var(--motion-ease-soft) both; }
-.hero-swiper .swiper-slide-active .hero-line-2 { animation-delay: 120ms; }
+/* The first slide is already on screen (server-rendered), so it must not re-animate when Swiper takes over. */
+.hero-swiper[data-moved="false"] .swiper-slide-active .hero-line { opacity: 1; animation: none; }
+.hero-swiper[data-moved="true"] .swiper-slide-active .hero-line { animation: fadeInUp 700ms var(--motion-ease-soft) both; }
+.hero-swiper[data-moved="true"] .swiper-slide-active .hero-line-2 { animation-delay: 120ms; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-swiper .swiper-slide-active .hero-line { animation: fade-in var(--motion-duration-fast) ease both !important; }
+  .hero-swiper[data-moved="true"] .swiper-slide-active .hero-line { animation: fade-in var(--motion-duration-fast) ease both !important; }
 }
 
 /* Route transitions (flagged in lib/motion-config.ts) */
@@ -151,7 +154,7 @@
 
 /* Swiper pagination bullets are real buttons (see Slider) */
 .slider-dot { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; }
-.slider-dot::before { content: ""; width: 10px; height: 10px; border-radius: 9999px; border: 1px solid currentColor; transition: background-color var(--motion-duration-normal) ease; }
+.slider-dot::before { content: ""; width: 10px; height: 10px; border-radius: 9999px; border: 1px solid currentColor; box-sizing: border-box; box-shadow: 0 0 0 1px rgb(0 0 0 / .18); transition: background-color var(--motion-duration-normal) ease; }
 .slider-dot[aria-current="true"]::before { background: currentColor; }
 
 /* In WV: the centred card grows 10% as it becomes active. Only `scale` animates (compositor, no layout). */

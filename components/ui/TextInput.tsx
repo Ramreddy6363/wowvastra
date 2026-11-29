@@ -8,7 +8,7 @@ export const TextInput = forwardRef<HTMLInputElement, Props>(function TextInput(
   const fid = id ?? auto;
   const desc = error ? `${fid}-err` : helper ? `${fid}-help` : undefined;
   return (
-    <div className="flex flex-col gap-sp-5">
+    <div className="flex min-w-0 flex-col gap-sp-5">
       <label htmlFor={fid} className={hideLabel ? "sr-only" : "text-sm uppercase tracking-label text-brand"}>{label}</label>
       <input ref={ref} id={fid} placeholder={hideLabel ? label : rest.placeholder} aria-invalid={!!error || undefined} aria-describedby={desc} {...rest}
         className={`h-control border bg-surface px-sp-16 text-lg text-ink transition-colors active:duration-100 placeholder:text-disabled hover:border-line-strong focus:border-2 focus:border-line-strong focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:bg-off disabled:text-disabled ${error ? "border-danger bg-danger-bg" : "border-line-2"} ${className}`} />

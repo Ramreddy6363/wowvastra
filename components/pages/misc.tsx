@@ -71,7 +71,7 @@ export function FaqsPage() {
 export function StoresPage() {
   return (
     <>
-      <div className="px-sp-16 pb-[28px] pt-[48px] text-center"><h1 className="text-[28px] font-normal uppercase leading-[28px] tracking-[5px] text-brand">Store location</h1></div>
+      <div className="px-sp-16 pb-[28px] pt-[48px] text-center"><h1 className="text-[22px] font-normal uppercase leading-[28px] tracking-[3px] md:text-[28px] md:tracking-[5px] text-brand">Store location</h1></div>
       <div>
         <iframe title="Map of Wow Vastra stores" src="https://www.google.com/maps?q=Jubilee+Hills+Hyderabad&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[320px] w-full border-0 md:h-[420px] lg:h-[690px]" />
       </div>
