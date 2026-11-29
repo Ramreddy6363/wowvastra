@@ -8,19 +8,19 @@ async function scrollThrough(page: import("@playwright/test").Page) {
 }
 
 test.describe("motion: default", () => {
-  test("hero headline plays fadeInUp for 2s", async ({ page }) => {
+  test("hero headline plays fadeInUp for 700ms", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".hero-swiper .swiper-slide-active h1")).toHaveCSS("animation-name", "fadeInUp");
-    await expect(page.locator(".hero-swiper .swiper-slide-active h1")).toHaveCSS("animation-duration", "2s");
+    await expect(page.locator(".hero-swiper .swiper-slide-active h1")).toHaveCSS("animation-duration", "0.7s");
   });
 
-  test("carousel presets match the brief", async ({ page }) => {
+  test("carousel presets match MOTION.md", async ({ page }) => {
     await page.goto("/");
     await scrollThrough(page);
     const read = (label: string) => page.evaluate((l) => { const s = (document.querySelector(`[aria-label="${l}"] .swiper`) as SwiperEl | null)?.swiper; return s && [s.params.speed, s.params.autoplay?.delay, s.params.loop, s.params.spaceBetween]; }, label);
-    expect(await read("Curated this season")).toEqual([500, 3000, false, 4]);
-    expect(await read("In WV muses")).toEqual([500, 1000, true, 60]);
-    expect(await read("Luminous films")).toEqual([1500, 3000, true, 30]);
+    expect(await read("Curated this season")).toEqual([400, 4000, false, 4]);
+    expect(await read("In WV muses")).toEqual([450, 3000, true, 60]);
+    expect(await read("Luminous films")).toEqual([600, 4500, true, 30]);
   });
 
   test("card hover scales the image to 1.03 over 300ms", async ({ page }) => {

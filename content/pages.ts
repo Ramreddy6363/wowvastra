@@ -7,16 +7,16 @@ export const stores: Store[] = [
   ["Mumbai", "Wow Vastra Diffusion Store, Mumbai", "gold-lehenga.webp", "+91 00000 00000", "11AM - 7PM"],
   ["Mumbai", "Wow Vastra Couture & Jewellery Store, Mumbai", "lehenga-bridal.jpg", "+91 00000 00000", "11AM - 10PM"],
   ["Delhi", "Wow Vastra Flagship Store, Delhi", "hero-arch.jpg", "+91 00000 00000", "11AM - 8PM"],
-  ["Dubai", "Wow Vastra Global Store, Dubai", "generated-1.png", "+971 00 000 0000", "10AM - 10PM"],
+  ["Dubai", "Wow Vastra Global Store, Dubai", "generated-1.webp", "+971 00 000 0000", "10AM - 10PM"],
   ["Hyderabad", "Wow Vastra Diffusion Store, Hyderabad", "lehenga-lilac.jpg", "+91 00000 00000", "11AM - 8PM"],
 ].map(([city, name, f, phone, hours], n) => ({ id: `s${n}`, city, name, address: `Showroom address line, locality, ${city}`, phone, hours, image: i(f), mapsUrl: `https://maps.google.com/?q=${encodeURIComponent(city)}` }));
 export const press: PressItem[] = [
-  ["Magazine name", "Wow Vastra unveils its latest bridal collection", "hero-arch.jpg"], ["Magazine name", "How a family label became a complete-look destination", "generated-2.png"],
+  ["Magazine name", "Wow Vastra unveils its latest bridal collection", "hero-arch.jpg"], ["Magazine name", "How a family label became a complete-look destination", "generated-2.webp"],
   ["Magazine name", "Handloom revival: the artisans behind the weave", "hr-sage.jpg"], ["Newspaper name", "The lehenga edit: colours of the season", "lehenga-green.jpg"],
-  ["Magazine name", "Inside the studio: a day in couture", "generated.png"], ["Magazine name", "Heirloom velvet makes a comeback", "p-velvet-lehenga.webp"],
+  ["Magazine name", "Inside the studio: a day in couture", "generated.webp"], ["Magazine name", "Heirloom velvet makes a comeback", "p-velvet-lehenga.webp"],
 ].map(([publication, headline, f], n) => ({ id: `pr${n}`, publication, headline, image: i(f), href: "/pages/press" }));
 export const associations = [
-  { title: "Partner One", text: "A short description of this collaboration and what it brought to the House. Placeholder copy.", image: i("generated-1.png") },
+  { title: "Partner One", text: "A short description of this collaboration and what it brought to the House. Placeholder copy.", image: i("generated-1.webp") },
   { title: "Partner Two", text: "A short description of this collaboration and what it brought to the House. Placeholder copy.", image: i("hr-pink.jpg") },
   { title: "Wow Vastra x Partner Three", text: "A short description of this collaboration and what it brought to the House. Placeholder copy.", image: i("hr-orange.jpg") },
   { title: "Wow Vastra x Partner Four, 2019", text: "A short description of this collaboration and what it brought to the House. Placeholder copy.", image: i("lehenga-yellow.jpg") },
@@ -43,7 +43,7 @@ export const faqs = [
   ["DO YOU DELIVER OUT OF INDIA?", "Yes, we deliver in all the major countries. The shipping charges will vary as per your order and location."],
 ];
 export const runways = [
-  { title: "Fashion Week 2026", video: "/videos/becoming.mp4", poster: i("generated-1.png") }, { title: "Mijwan 2026", video: "/videos/luminous.mp4", poster: i("lehenga-green.jpg") },
+  { title: "Fashion Week 2026", video: "/videos/becoming.mp4", poster: i("generated-1.webp") }, { title: "Mijwan 2026", video: "/videos/luminous.mp4", poster: i("lehenga-green.jpg") },
   { title: "Paris Couture Week 2026", video: "/videos/story-saree.mp4", poster: i("p-velvet-lehenga.webp") }, { title: "Signature Show", video: "/videos/jewel.mp4", poster: i("gold-lehenga.webp") },
   { title: "Dubai Show", video: "/videos/becoming.mp4", poster: i("hr-red.jpg") }, { title: "Bridal Couture 2024", video: "/videos/luminous.mp4", poster: i("lehenga-bridal.jpg") },
 ];

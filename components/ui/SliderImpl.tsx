@@ -81,7 +81,6 @@ export default function SliderImpl({ label, preset, items, arrows, dots, pauseCo
         autoplay={autoplay ? { delay: preset.delay, disableOnInteraction: false, pauseOnMouseEnter: true } : false}
         keyboard={{ enabled: true, onlyInViewport: true }}
         a11y={{ slideLabelMessage: "Slide {{index}} of {{slidesLength}}", containerMessage: undefined, enabled: true }}
-        watchSlidesProgress
         onSwiper={(s) => { sw.current = s; onReady?.(); }}
         onSlideChange={(s) => { setReal(s.realIndex); setEdges({ begin: s.isBeginning, end: s.isEnd }); onIndexChange?.(s.realIndex); }}
       >
@@ -105,7 +104,7 @@ export default function SliderImpl({ label, preset, items, arrows, dots, pauseCo
         </div>
       )}
       {preset.delay && pauseControl && !reduced && (
-        <div className={pauseClassName}>
+        <div className={`sr-only focus-within:not-sr-only ${pauseClassName}`}>
           <button type="button" aria-label={manualPause ? "Play carousel" : "Pause carousel"} onClick={() => setManualPause((p) => !p)} className="inline-flex size-touch items-center justify-center rounded-pill transition-colors hover:bg-hover">
             {manualPause ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
           </button>

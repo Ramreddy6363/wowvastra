@@ -3,13 +3,13 @@ import { HouseTabs, PageTitle, PlainBanner } from "./shared";
 
 const copy = {
   "about-the-house": {
-    banner: "/images/generated-3.png", photoA: "/images/generated-2.png", photoB: "/images/hr-ivory.jpg", altA: "", 
+    banner: "/images/generated-3.webp", photoA: "/images/generated-2.webp", photoB: "/images/hr-ivory.jpg", altA: "", 
     left: "At its foundation lies an enduring commitment to the excellence of Indian craftsmanship. Across ateliers and artisan communities, generations of master craftsmen bring each creation to life through techniques passed down through centuries.",
     top: ["Founded in 2005, the House stands at the intersection of couture, craftsmanship and culture.", "Conceived as a vision to celebrate Indian artistry through a contemporary lens, the House has evolved into one of the country's foremost luxury names, encompassing Couture, Bridal, Menswear, Ready-to-Wear and High Jewellery."],
     bottom: "Today, the House represents an evolving vision of India on the global stage, where tradition and innovation exist in constant dialogue.",
   },
   "our-founder": {
-    banner: "/images/generated-1.png", photoA: "/images/founder-smrutha-portrait.png", photoB: "/images/hr-sage.jpg", altA: "Smrutha Santhosh, founder of Wow Vastra",
+    banner: "/images/generated-1.webp", photoA: "/images/founder-smrutha-portrait.webp", photoB: "/images/hr-sage.jpg", altA: "Smrutha Santhosh, founder of Wow Vastra",
     left: "Smrutha Santhosh is the founder of Wow Vastra, a House built on the idea that dressing the whole family should feel as special as the occasion itself.",
     top: ["From the first collection, the House has championed Indian weaves, hand embroidery and the artisans who keep them alive."],
     bottom: "Today Wow Vastra spans couture, bridal, menswear, kidswear and ready-to-wear — one House, the complete look.",

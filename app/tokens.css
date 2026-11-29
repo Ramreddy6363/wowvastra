@@ -51,7 +51,7 @@
 
   /* responsive scale: mobile first */
   --page-margin: 20px;
-  --section-pad: 48px;
+  --section-pad: 32px;
   --gap: 12px;
   --gutter: 8px;
   --fs-display: 32px;
@@ -63,7 +63,7 @@
 @media (min-width: 834px) {
   :root {
     --page-margin: 40px;
-    --section-pad: 64px;
+    --section-pad: 40px;
     --gap: 16px;
     --gutter: 10px;
     --fs-display: 44px;
@@ -76,7 +76,7 @@
 @media (min-width: 1024px) {
   :root {
     --page-margin: 80px;
-    --section-pad: 80px;
+    --section-pad: 56px;
     --gap: 24px;
     --fs-display: 64px;
     --fs-h1: 36px;

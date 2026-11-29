@@ -122,7 +122,7 @@
 
 .scrollbar-none { scrollbar-width: none; }
 .scrollbar-none::-webkit-scrollbar { display: none; }
-@keyframes fadeInUp { 0% { opacity: 0; transform: translate3d(0, 100%, 0); } 100% { opacity: 1; transform: none; } }
+@keyframes fadeInUp { 0% { opacity: 0; transform: translate3d(0, 40px, 0); } 100% { opacity: 1; transform: none; } }
 @keyframes menu-open { 0% { opacity: 0; transform: translateY(-1.5rem); } 100% { opacity: 1; transform: none; } }
 @keyframes slide-up { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: none; } }
 @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
@@ -139,8 +139,8 @@
 
 /* Hero entrance: the active slide re-triggers it on every slide change. */
 .hero-swiper .swiper-slide .hero-line { opacity: 0; }
-.hero-swiper .swiper-slide-active .hero-line { animation: fadeInUp var(--motion-duration-cinematic) ease both; }
-.hero-swiper .swiper-slide-active .hero-line-2 { animation-delay: 150ms; }
+.hero-swiper .swiper-slide-active .hero-line { animation: fadeInUp 700ms var(--motion-ease-soft) both; }
+.hero-swiper .swiper-slide-active .hero-line-2 { animation-delay: 120ms; }
 @media (prefers-reduced-motion: reduce) {
   .hero-swiper .swiper-slide-active .hero-line { animation: fade-in var(--motion-duration-fast) ease both !important; }
 }
@@ -159,3 +159,7 @@
 .inwv-card { transition: scale var(--motion-duration-normal) var(--motion-ease-inout); }
 .swiper-slide-active .inwv-card { scale: 1.1; }
 @media (prefers-reduced-motion: reduce) { .swiper-slide-active .inwv-card { scale: 1; } }
+
+/* Smooth sliding: keep the track and slides on their own compositor layers. */
+.swiper-wrapper { will-change: transform; }
+.swiper-slide { backface-visibility: hidden; transform: translateZ(0); }

@@ -19,7 +19,7 @@ export function Footer() {
   const onSubmit = async () => { await new Promise((r) => setTimeout(r, 400)); setDone(true); };
   return (
     <footer className="overflow-hidden bg-surface-muted">
-      <div className="grid gap-sp-24 px-[15px] pb-[20px] pt-[36px] md:px-sp-24 md:pb-[30px] md:pt-sp-48 lg:min-h-[391px] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-sp-24 lg:p-0 lg:px-sp-16 lg:pb-sp-32 lg:pt-[76px] xl:h-[391px] xl:grid-cols-[772px_240px_209px_1fr] xl:gap-0 xl:pb-0">
+      <div className="grid gap-sp-24 px-[15px] pb-[20px] pt-[36px] md:px-sp-24 md:pb-[30px] md:pt-sp-48 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-sp-24 lg:p-0 lg:px-sp-16 lg:pb-sp-24 lg:pt-[48px] xl:grid-cols-[772px_240px_209px_1fr] xl:gap-0 xl:pb-sp-24">
         <div className="flex flex-col lg:max-w-[420px]">
           <p className="text-[17px] font-medium leading-[31px] text-ink lg:text-md lg:leading-[21px]">Sign up for our newsletter to get exclusive updates and surprise launch events pass.</p>
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-sp-16 flex flex-col lg:mt-sp-20">

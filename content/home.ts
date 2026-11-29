@@ -1,6 +1,7 @@
 const i = (f: string) => `/images/${f}`;
 export const heroSlides = [
-  { image: i("generated-1.png"), title: "Luxe Pret 2026", pos: "50% 35%" },
+  { image: i("generated-1.webp"), title: "Exclusive Designer Wear", pos: "50% 35%" },
+  { image: i("hero-arch.jpg"), title: "Luxe Pret 2026", pos: "50% 35%" },
   { image: i("lehenga-lilac.jpg"), title: "Mijwan 2026", pos: "50% 30%" },
   { image: i("lehenga-bridal.jpg"), title: "Bridal Couture", pos: "50% 30%" },
   { image: i("p-velvet-lehenga.webp"), title: "Becoming", pos: "50% 40%" },
@@ -8,7 +9,6 @@ export const heroSlides = [
   { image: i("ivory-sherwani.webp"), title: "The Menswear Edit", pos: "50% 30%" },
   { image: i("p-couple.webp"), title: "Wedding Season", pos: "50% 30%" },
   { image: i("saree-pink.jpg"), title: "Festive Edit", pos: "50% 30%" },
-  { image: i("lehenga-red.jpg"), title: "Red Carpet", pos: "50% 30%" },
 ];
 export const curated = [
   { label: "Lehenga", image: i("lehenga-red.jpg"), href: "/collections/lehengas" },
@@ -43,7 +43,7 @@ export const processSteps = [
 
 // TODO(content): only the first image is the founder; the other four are stand-ins until real photos are supplied.
 export const founderSlides = [
-  { src: i("founder-smrutha-portrait.png"), alt: "Smrutha Santhosh, founder of Wow Vastra" },
+  { src: i("founder-smrutha-portrait.webp"), alt: "Smrutha Santhosh, founder of Wow Vastra" },
   { src: i("hr-sage.jpg"), alt: "Wow Vastra couture look in sage" }, { src: i("hr-ivory.jpg"), alt: "Wow Vastra couture look in ivory" },
   { src: i("hr-pink.jpg"), alt: "Wow Vastra couture look in rose" }, { src: i("lehenga-lilac.jpg"), alt: "Wow Vastra lehenga in lilac" },
 ];

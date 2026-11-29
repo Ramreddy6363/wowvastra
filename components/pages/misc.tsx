@@ -14,7 +14,7 @@ export function CouturePage() {
       <ol>
         {processSteps.map((s, k) => (
           <li key={s.title} className={`grid items-center bg-surface lg:min-h-[480px] lg:grid-cols-2 lg:px-sp-16 xl:h-[572px] xl:grid-cols-[850px_1fr] ${k % 2 ? "lg:[&>div:first-child]:order-2 xl:grid-cols-[1fr_850px]" : ""}`}>
-            <div className="relative aspect-[850/500] w-full"><Image src={`/images/${["generated-1.png", "hr-ivory.jpg", "generated-3.png", "lehenga-bridal.jpg"][k]}`} alt="" fill sizes="(min-width:1024px) 850px, 100vw" className="object-cover" /></div>
+            <div className="relative aspect-[850/500] w-full"><Image src={`/images/${["generated-1.webp", "hr-ivory.jpg", "generated-3.webp", "lehenga-bridal.jpg"][k]}`} alt="" fill sizes="(min-width:1024px) 850px, 100vw" className="object-cover" /></div>
             <div className="flex flex-col gap-sp-16 px-margin py-sp-48 lg:max-w-[558px] lg:px-sp-32 lg:py-0 xl:px-[90px]">
               <span className="text-xl text-accent" aria-hidden>{String(k + 1).padStart(2, "0")}</span>
               <h2 className="text-h2 font-normal uppercase tracking-heading text-brand">{s.title}</h2>
@@ -51,10 +51,10 @@ export function PressPage() {
   return (<><PageTitle>Press</PageTitle><CardGrid cta="Read more" items={press.map((p) => ({ title: p.headline, image: p.image, meta: p.publication, href: p.href }))} /></>);
 }
 export function AssociationsPage() {
-  return (<><PlainBanner image="/images/generated-3.png" /><PageTitle>Associations</PageTitle><CardGrid cta="Know more" items={associations} /></>);
+  return (<><PlainBanner image="/images/generated-3.webp" /><PageTitle>Associations</PageTitle><CardGrid cta="Know more" items={associations} /></>);
 }
 export function SustainabilityPage() {
-  return (<><PlainBanner image="/images/generated-1.png" /><PageTitle>Sustainability</PageTitle><CardGrid cta="Know more" items={sustainability} /></>);
+  return (<><PlainBanner image="/images/generated-1.webp" /><PageTitle>Sustainability</PageTitle><CardGrid cta="Know more" items={sustainability} /></>);
 }
 
 export function FaqsPage() {

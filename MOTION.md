@@ -10,7 +10,7 @@ Global reduced-motion rule (`tokens.css`): every animation and transition is cla
 ## Keyframes
 | Name | Use | Reduced-motion fallback |
 |---|---|---|
-| `fadeInUp` | Hero headline + button, 2000ms ease, button +150ms | opacity-only fade, 300ms |
+| `fadeInUp` | Hero headline + button, 700ms soft ease, button +120ms | opacity-only fade, 300ms |
 | `menu-open` | Mega menu, dropdowns, 300ms | instant |
 | `slide-up` | Accordion content, 400ms | instant |
 | `marquee` | Cart currency ticker, 10s linear, pauses on hover/focus | static text |
@@ -26,14 +26,16 @@ All use `effect: "slide"`, Swiper modules Navigation, Pagination, Autoplay, A11y
 
 | Section | speed | delay | loop | slidesPerView by breakpoint | gap | controls |
 |---|---|---|---|---|---|---|
-| Hero (9) | 2000 | 8000 | yes | 1 | 0 | arrows + dots + pause |
-| Curated | 500 | 3000 | no | 320:1.5 480:2 576:2 768:3 992:4 1200:4 | 4 | arrows |
-| Jewellery | 500 | 3000 | yes | 320:2 480:3 576:3 768:5 992:6 1200:6 | 5 / 10 at 992 | arrows |
-| Luminous | 1500 | 3000 | yes | 1 | 15 / 30 at 992 | arrows |
-| WV Vows | 300 | 3000 | yes, centered | 320:1.2 480:1.2 768:1.3 992:1.3 (1200+: auto, 640px cards, gap 60) | 0 | pause |
-| In WV | 500 | 1000 | yes, centered | 320:1.5 576:2.5 768:3.5 992:3.5 | 30 / 60 at 992 | arrows |
-| Couture Process | 500 | 3000 | yes | 1 (also driven by the open accordion step) | 15 / 30 at 992 | dots |
-| Founder (5) | 500 | 3000 | yes | 1 | 0 | dots |
+| Hero (9) | 700 | 5000 | yes | 1 | 0 | arrows + dots + pause |
+| Curated | 400 | 4000 | no | 320:1.5 480:2 576:2 768:3 992:4 1200:4 | 4 | arrows |
+| Jewellery | 400 | 4000 | yes | 320:2 480:3 576:3 768:5 992:6 1200:6 | 5 / 10 at 992 | arrows |
+| Luminous | 600 | 4500 | yes | 1 | 15 / 30 at 992 | arrows |
+| WV Vows | 300 | 4500 | yes, centered | 320:1.2 480:1.2 768:1.3 992:1.3 (1200+: auto, 640px cards, gap 60) | 0 | none |
+| In WV | 450 | 3000 | yes, centered | 320:1.5 576:2.5 768:3.5 992:3.5 | 30 / 60 at 992 | arrows |
+| Couture Process | 450 | 4500 | yes | 1 (also driven by the open accordion step) | 15 / 30 at 992 | dots |
+| Founder (5) | 450 | 4500 | yes | 1 | 0 | dots |
+
+Speeds were shortened from the original brief (2000/500/1500) after feedback that the slides felt slow and laggy. The first hero slide is "Exclusive Designer Wear". The play/pause button of every carousel except the hero is visually hidden and appears on keyboard focus.
 
 Deviation: from 1200px the Vows slider keeps the design frame's 640px cards instead of 1.3 per view.
 
